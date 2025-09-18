@@ -1,9 +1,10 @@
-#include<bits/stdc++.h>
+
+#include <bits/stdc++.h>
 using namespace std;
 
-const long long Mod = 1e9+7;
+const long long Mod = 1e9 + 7;
 
-long long a[2] = {0, 1};  
+long long a[2] = {0, 1};
 long long base[2][2] = {{0, 1}, {1, 1}};
 
 void mul1() {
@@ -14,7 +15,7 @@ void mul1() {
         }
     }
     memcpy(a, c, sizeof(c));
-} 
+}
 
 void mul2() {
     long long d[2][2] = {{0, 0}, {0, 0}};
@@ -28,10 +29,9 @@ void mul2() {
     memcpy(base, d, sizeof(d));
 }
 
-
 int fibonacci(long long n) {
     // 请完成这个函数，并将答案作为返回值
-    while(n) {
+    while (n) {
         if (n & 1) mul1();
         mul2();
         n >>= 1;
@@ -40,7 +40,7 @@ int fibonacci(long long n) {
 }
 
 int main() {
-	int n;
+    int n;
     cin >> n;
     cout << fibonacci(n) << endl;
     return 0;
