@@ -39,7 +39,7 @@ int fibonacci(long long n) {
     return a[0];
 }
 
-signed main() {
+int main() {
 	int n;
     cin >> n;
     cout << fibonacci(n) << endl;
