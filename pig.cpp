@@ -1,4 +1,3 @@
-
 #include <bits/stdc++.h>
 using namespace std;
 // #define DEBUG
@@ -307,7 +306,7 @@ void useDuel(int to, int from) {
 	if (call(to, from, show[to], 0))
 		return;
 	int nowTurn = to;
-	while (pig[nowTurn].searchCard(K) && (!(pig[from].status == MP && pig[to].status == ZP)))
+	while (!(pig[from].status == MP && pig[to].status == ZP) && pig[nowTurn].searchCard(K))
 		nowTurn = (nowTurn == to ? from : to);
 	pig[nowTurn].hurt((nowTurn == to ? from : to));
 }
@@ -331,7 +330,7 @@ void reset(int x) {
 }
 
 int getTarget(int status, int x) {
-	if (status == FP)
+	if (status == FP) 
 		return 1;
 	for (int i = nextPig[x]; i != x; i = nextPig[i]) {
 		if (status == MP && (show[i] == 2 || show[i] == 3))
